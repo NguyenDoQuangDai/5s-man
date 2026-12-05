@@ -1,0 +1,11 @@
+{
+  "model_id": "HopitAI/moda-fashion-crossdomain",
+  "model_revision": "acab047ed01de9bcb6d5bf6136f8668c4becf938",
+  "model_weights_sha256": "5949e184d498352ef82e27fd52e1502f22b354c8ffddbebab0186845aefedcf2",
+  "preprocess": "Compose(\n    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)\n    MaybeConvertMode()\n    MaybeToTensor()\n    Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5])\n)",
+  "image_loading": "EXIF transpose, then RGB",
+  "precision": "fp32",
+  "adapter": "moda",
+  "index_dir": "artifacts/serving/catalog-1682-20261120",
+  "batch_size": 8
+}

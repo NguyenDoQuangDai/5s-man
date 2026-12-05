@@ -1,0 +1,76 @@
+:root {
+  --store-background: #f7f4ef;
+  --store-surface: #fff;
+  --store-text: #0f172a;
+  --store-muted: #475569;
+  --store-border: #cbd5e1;
+  --store-accent: #fbbf24;
+  --store-radius: .75rem;
+  --font-body: "Be Vietnam Pro", "Segoe UI", sans-serif;
+}
+
+body { margin: 0; font-family: var(--font-body); color: var(--store-text); }
+.store-shell { min-height: 100vh; background: var(--store-background); }
+
+.store-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid #e2e8f0; background: var(--store-surface); }
+.store-header-inner, .store-main, .store-footer { width: min(100%, 80rem); margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2rem); }
+.store-header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem; }
+.store-brand { font-size: 1.5rem; font-weight: 700; }
+.store-nav { display: flex; flex-wrap: wrap; gap: .25rem; font-size: .875rem; }
+.store-nav-link { padding: .375rem .625rem; border-radius: .5rem; }
+.store-nav-link:hover { background: #f1f5f9; }
+.store-nav-link[aria-current="page"] { background: var(--store-text); color: #fff; }
+.store-main { padding-block: clamp(1.25rem, 3vw, 2.5rem); }
+.store-panel { border: 1px solid #e2e8f0; border-radius: var(--store-radius); background: var(--store-surface); }
+.store-footer { padding-bottom: 1rem; color: var(--store-muted); font-size: .75rem; }
+.store-footer a { text-decoration: underline; }
+
+.store-button, .store-button-secondary, .store-button-accent, .option-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .375rem;
+  min-height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--store-radius);
+  padding: .5rem .875rem;
+  font-size: .875rem;
+  font-weight: 600;
+  text-align: center;
+}
+.store-button, .option-chip.active { color: #fff; background: var(--store-text); }
+.store-button:hover { background: #334155; }
+.store-button-secondary, .option-chip { border-color: var(--store-border); background: var(--store-surface); color: var(--store-text); }
+.store-button-secondary:hover, .option-chip:not(.active):hover { background: #f1f5f9; }
+.store-button-accent { color: var(--store-text); background: var(--store-accent); }
+.store-button-accent:hover { background: #fcd34d; }
+.store-shell :where(button:disabled) { opacity: .55; cursor: not-allowed; }
+.store-shell :where(:focus-visible) { outline: 2px solid #2563eb; outline-offset: 2px; }
+.store-shell :where(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select) {
+  border: 1px solid var(--store-border);
+  border-radius: var(--store-radius);
+  padding: .5rem .75rem;
+}
+
+.product-slider-controls { display: flex; justify-content: flex-end; gap: .5rem; margin-bottom: .5rem; }
+.product-slider-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: .25rem .125rem .625rem;
+}
+.product-slider-item { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+
+@media (min-width: 768px) {
+  .product-slider-item { flex-basis: calc((100% - 1rem) / 2); }
+  .product-slider[data-count="2"] .product-slider-controls { display: none; }
+}
+@media (min-width: 1024px) {
+  .product-slider-item { flex-basis: calc((100% - 3rem) / 4); }
+  .product-slider:is([data-count="3"], [data-count="4"]) .product-slider-controls { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-slider-track { scroll-behavior: auto; }
+}

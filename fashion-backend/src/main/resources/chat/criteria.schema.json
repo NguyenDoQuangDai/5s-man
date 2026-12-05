@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["intent", "changes", "question"],
+  "properties": {
+    "intent": { "type": "string", "enum": ["search", "refine", "clarify", "greeting", "unsupported", "out_of_scope"] },
+    "question": { "type": ["string", "null"], "maxLength": 240 },
+    "changes": {
+      "type": "array",
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "values", "quote"],
+        "properties": {
+          "field": { "type": "string", "enum": ["category", "type", "gender", "excludedTypes", "excludedGenders", "budget", "colors", "excludedColors", "size", "limit", "units", "materials", "occasion", "sort"] },
+          "values": { "type": "array", "maxItems": 5, "items": { "type": "string", "maxLength": 50 } },
+          "quote": { "type": "string", "maxLength": 180 }
+        }
+      }
+    }
+  }
+}

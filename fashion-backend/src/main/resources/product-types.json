@@ -1,0 +1,94 @@
+{
+  "BLAZER": {
+    "categoryCode": "AO",
+    "outfitRole": "OUTERWEAR"
+  },
+  "BOMBER": {
+    "categoryCode": "AO",
+    "outfitRole": "OUTERWEAR"
+  },
+  "BRA": {
+    "categoryCode": "DO_LOT",
+    "outfitRole": "UNDERWEAR"
+  },
+  "DRESS": {
+    "categoryCode": "VAY",
+    "outfitRole": "ONE_PIECE"
+  },
+  "JACKET": {
+    "categoryCode": "AO",
+    "outfitRole": "OUTERWEAR"
+  },
+  "JEANS": {
+    "categoryCode": "QUAN",
+    "outfitRole": "BOTTOM"
+  },
+  "JUMPSUIT": {
+    "categoryCode": "VAY",
+    "outfitRole": "ONE_PIECE"
+  },
+  "KNIT": {
+    "categoryCode": "AO",
+    "outfitRole": "TOP"
+  },
+  "POLO": {
+    "categoryCode": "AO",
+    "outfitRole": "TOP"
+  },
+  "PUFFER": {
+    "categoryCode": "AO",
+    "outfitRole": "OUTERWEAR"
+  },
+  "SET": {
+    "categoryCode": "BO",
+    "outfitRole": "SET"
+  },
+  "SHIRT": {
+    "categoryCode": "AO",
+    "outfitRole": "TOP"
+  },
+  "SHORTS": {
+    "categoryCode": "QUAN",
+    "outfitRole": "BOTTOM"
+  },
+  "SKIRT": {
+    "categoryCode": "VAY",
+    "outfitRole": "BOTTOM"
+  },
+  "SOCKS": {
+    "categoryCode": null,
+    "outfitRole": null
+  },
+  "SUN_PROTECTION": {
+    "categoryCode": "AO",
+    "outfitRole": "OUTERWEAR"
+  },
+  "SWEATSHIRT": {
+    "categoryCode": "AO",
+    "outfitRole": "TOP"
+  },
+  "TANK": {
+    "categoryCode": "AO",
+    "outfitRole": "TOP"
+  },
+  "THERMAL": {
+    "categoryCode": "AO",
+    "outfitRole": "TOP"
+  },
+  "TROUSERS": {
+    "categoryCode": "QUAN",
+    "outfitRole": "BOTTOM"
+  },
+  "TSHIRT": {
+    "categoryCode": "AO",
+    "outfitRole": "TOP"
+  },
+  "UNDERWEAR": {
+    "categoryCode": "DO_LOT",
+    "outfitRole": "UNDERWEAR"
+  },
+  "WINDBREAKER": {
+    "categoryCode": "AO",
+    "outfitRole": "OUTERWEAR"
+  }
+}

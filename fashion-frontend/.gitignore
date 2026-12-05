@@ -1,0 +1,13 @@
+# Dependencies and generated files
+node_modules/
+dist/
+target/
+/.phase3-build/
+/.phase4-build/
+playwright-report/
+test-results/
+
+# Local secrets
+.env
+.env.*
+!.env.example

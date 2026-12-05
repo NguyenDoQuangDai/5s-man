@@ -1,0 +1,19 @@
+{
+  "indexDirectory": "artifacts/serving/catalog-1682-20261120",
+  "indexVersion": "cb7171db7c6be25efcac03d1a2174b453651ceafcabb6cae38613a1145aa305c",
+  "catalogSnapshotSha256": "81d32a238a6dc66a8ded8ebfac2b64de71973d6f1a2add5d2f6fa3aec7a9c2b7",
+  "indexedProductCount": 1682,
+  "indexedImageCount": 7904,
+  "catalogColorCount": 4121,
+  "colorsWithoutImages": [
+    [
+      "ao-khoac-bomber-nam-b-furtech-lot-long-5s-fashion-tron-basic-m0akb26013",
+      "1028-35"
+    ],
+    [
+      "canifa-5tl26w006",
+      "SW001"
+    ]
+  ],
+  "excludedImageCount": 15
+}
