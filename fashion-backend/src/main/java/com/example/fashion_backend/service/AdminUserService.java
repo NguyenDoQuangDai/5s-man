@@ -45,6 +45,10 @@ public class AdminUserService {
     public UserAdminResponse updateStatus(UUID userId, UpdateUserStatusRequest request) {
         UserEntity user = userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
+        if (Boolean.FALSE.equals(request.getEnabled()) && user.getRoles() != null
+                && user.getRoles().stream().anyMatch(role -> "ADMIN".equals(role.getName()))) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Không thể khóa tài khoản quản trị.");
+        }
         user.setEnabled(request.getEnabled());
         userRepository.save(user);
         return mapToResponse(user, new UserAdminResponse());

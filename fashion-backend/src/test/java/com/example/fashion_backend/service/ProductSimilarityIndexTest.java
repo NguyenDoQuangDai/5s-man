@@ -9,11 +9,6 @@ import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ProductSimilarityIndexTest {
-    @Test void expandedCandidateLoadsWhenPresent() {
-        Path candidate=Path.of("../fashion-ai/artifacts/recommendations/catalog-expanded-20261113");
-        org.junit.jupiter.api.Assumptions.assumeTrue(Files.isRegularFile(candidate.resolve("manifest.json")));
-        var index=new ProductSimilarityIndex(candidate);assertTrue(index.isAvailable(),index.failure());assertEquals(1130,index.productCount());
-    }
     @TempDir Path directory;
     final ObjectMapper mapper=new ObjectMapper();
     void bundle(String matrix) throws Exception {

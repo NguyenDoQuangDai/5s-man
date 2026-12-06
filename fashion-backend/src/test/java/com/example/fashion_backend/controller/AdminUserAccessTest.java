@@ -135,6 +135,27 @@ class AdminUserAccessTest {
         verify(users, times(2)).save(target);
     }
 
+    @Test
+    void adminCannotLockAnAdminButCanUnlockOne() throws Exception {
+        var adminRole = new RoleEntity();
+        adminRole.setName("ADMIN");
+        target.setRoles(List.of(target.getRoles().get(0), adminRole));
+
+        mvc.perform(put(path + "/status").header("Authorization", "Bearer ADMIN")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"enabled\":false}"))
+                .andExpect(status().isConflict());
+        verify(users, never()).save(any());
+        mvc.perform(get(path).header("Authorization", "Bearer ADMIN"))
+                .andExpect(jsonPath("$.enabled").value(true));
+
+        target.setEnabled(false);
+        mvc.perform(put(path + "/status").header("Authorization", "Bearer ADMIN")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"enabled\":true}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(true));
+        verify(users).save(target);
+    }
+
     private void grantTestToken(String role) {
         UserEntity account = user(role);
         Claims claims = mock(Claims.class);

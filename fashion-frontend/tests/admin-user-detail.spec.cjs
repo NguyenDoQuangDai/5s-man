@@ -66,3 +66,20 @@ test('Lock and unlock controls still call the existing status endpoint', async (
   await expect(page.getByText('Hoạt động', { exact: true })).toBeVisible()
   expect(changes).toEqual([false, true])
 })
+
+test('An ADMIN account can be unlocked but cannot be locked again', async ({ page }) => {
+  const admin = { ...user, roles: ['USER', 'ADMIN'], enabled: false }
+  const changes = []
+  await page.route('**/api/admin/users', route => route.fulfill({ json: [admin] }))
+  await page.route(`**${detailUrl}/status`, route => {
+    admin.enabled = route.request().postDataJSON().enabled
+    changes.push(admin.enabled)
+    return route.fulfill({ json: admin })
+  })
+  const unlock = page.getByRole('button', { name: 'Mở', exact: true })
+  await page.goto('/admin/users')
+  await expect(unlock).toBeEnabled()
+  await unlock.click()
+  await expect(page.getByRole('button', { name: 'Khóa', exact: true })).toBeDisabled()
+  expect(changes).toEqual([true])
+})

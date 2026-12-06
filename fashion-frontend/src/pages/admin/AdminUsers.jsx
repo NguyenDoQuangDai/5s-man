@@ -3,8 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import AdminLayout from '../../components/AdminLayout'
 import { apiRequest } from '../../lib/api'
 
-const protectedAdminEmail = import.meta.env.VITE_PROTECTED_ADMIN_EMAIL
-
 export default function AdminUsers() {
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
@@ -133,7 +131,7 @@ export default function AdminUsers() {
               </button>
 
               <button
-                disabled={Boolean(protectedAdminEmail) && user.email === protectedAdminEmail}
+                disabled={user.enabled && user.roles?.includes('ADMIN')}
                 onClick={() => updateStatus(user.id, !user.enabled)}
                 className={user.enabled ? "admin-danger" : "admin-ghost"}
               >
