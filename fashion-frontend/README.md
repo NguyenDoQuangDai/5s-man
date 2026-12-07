@@ -22,13 +22,11 @@ npm run dev
 
 Truy cập http://localhost:5173.
 
-## Build
+## Build & test
 
 ```bash
 npm run build
 ```
-
-## Kiểm thử
 
 ```bash
 npx playwright test

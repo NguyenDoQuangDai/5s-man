@@ -23,14 +23,8 @@ Có thể khởi động ứng dụng thông qua Spring Boot Dashboard sau khi t
 
 Máy chủ mặc định hoạt động tại http://localhost:8080.
 
-## Kiểm thử
+## Test
 
 ```powershell
 .\mvnw.cmd test
-```
-
-Để chạy một lớp kiểm thử cụ thể:
-
-```powershell
-.\mvnw.cmd "-Dtest=PaymentIntegrationTest" test
 ```

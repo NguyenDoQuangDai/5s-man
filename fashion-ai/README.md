@@ -4,7 +4,7 @@ Dịch vụ xử lý hình ảnh sử dụng MODA và OutfitTransformer để h�
 
 ## Cài đặt
 
-Yêu cầu Python 3.12 và các thư viện cần thiết cho mô hình.
+Python 3.12 và các thư viện cần thiết cho mô hình.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -32,7 +32,7 @@ Khôi phục dữ liệu AI được cung cấp, giữ nguyên cấu trúc thư 
 | MODA | http://localhost:8092 |
 | CIR | http://localhost:8093 |
 
-## Kiểm thử
+## Test
 
 ```powershell
 $env:PYTHONPATH=(Resolve-Path src).Path

@@ -13,7 +13,7 @@ Dự án được thực hiện trong khuôn khổ khóa luận tốt nghiệp, 
 
 ## Cài đặt và khởi động
 
-1. Khôi phục cơ sở dữ liệu PostgreSQL từ file backup được cung cấp.
+1. Khôi phục cơ sở dữ liệu PostgreSQL từ file backup.
 2. Thiết lập các biến môi trường cần thiết.
 3. Chuẩn bị dữ liệu AI và khởi động các dịch vụ theo hướng dẫn:
 
